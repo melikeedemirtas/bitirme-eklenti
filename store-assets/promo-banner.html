@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1280px;
+    height: 800px;
+    background: #f8fafc;
+    font-family: 'DM Sans', sans-serif;
+    color: #0f172a;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 100px;
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
+    bottom: -100px; right: 250px;
+    pointer-events: none;
+  }
+
+  /* Sol */
+  .left {
+    z-index: 1;
+    max-width: 540px;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    margin-bottom: 20px;
+  }
+  h1 em {
+    font-style: normal;
+    color: #10b981;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    color: #64748b;
+    line-height: 1.65;
+    margin-bottom: 44px;
+    max-width: 460px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text {
+    font-size: 15px;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .step-text strong { color: #0f172a; font-weight: 600; }
+
+  /* Sağ: popup mock */
+  .right {
+    z-index: 1;
+    position: relative;
+  }
+
+  .popup-mock {
+    width: 300px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.06),
+      0 20px 60px rgba(0,0,0,0.1),
+      0 0 0 1px rgba(0,0,0,0.03);
+  }
+
+  .pm-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .pm-logo {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .pm-meta { flex: 1; }
+  .pm-title { font-size: 12px; font-weight: 600; color: #0f172a; }
+  .pm-domain { font-family: 'DM Mono', monospace; font-size: 9px; color: #94a3b8; margin-top: 1px; }
+  .pm-score-wrap { display: flex; align-items: center; gap: 4px; }
+  .pm-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: #10b981;
+  }
+  .pm-score-label { font-size: 8px; color: #94a3b8; font-weight: 600; }
+
+  .pm-body { padding: 12px 14px 14px; }
+
+  .pm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .pm-tile {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 9px 11px 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pm-tile::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .pm-tile.g::after { background: #10b981; }
+  .pm-tile.y::after { background: #f59e0b; }
+  .pm-tile.b::after { background: #3b82f6; }
+  .pm-tile.s::after { background: #94a3b8; }
+
+  .pm-tile-label { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; margin-bottom: 2px; }
+  .pm-tile-val { font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 500; }
+  .pm-tile.g .pm-tile-val { color: #10b981; }
+  .pm-tile.y .pm-tile-val { color: #f59e0b; }
+  .pm-tile.b .pm-tile-val { color: #3b82f6; }
+  .pm-tile.s .pm-tile-val { color: #64748b; }
+
+  .pm-tile-bar { height: 2px; background: #e2e8f0; border-radius: 2px; margin-top: 5px; overflow: hidden; }
+  .pm-tile-fill { height: 100%; border-radius: 2px; }
+  .pm-tile.g .pm-tile-fill { background: #10b981; width: 78%; }
+  .pm-tile.y .pm-tile-fill { background: #f59e0b; width: 55%; }
+  .pm-tile.b .pm-tile-fill { background: #3b82f6; width: 70%; }
+  .pm-tile.s .pm-tile-fill { background: #94a3b8; width: 68%; }
+
+  .pm-reason {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 10px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .pm-reason strong { color: #94a3b8; font-size: 8px; text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 3px; }
+
+  .pm-sources {
+    background: rgba(16,185,129,0.05);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .pm-src-title { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; color: #10b981; margin-bottom: 6px; opacity: 0.8; }
+  .pm-src-links { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pm-src-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #10b981;
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 4px;
+    padding: 2px 7px;
+  }
+
+  /* Ikon badge mock */
+  .badge-mock {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 48px; height: 48px;
+    background: #ffffff;
+    border: 2px solid #10b981;
+    border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(16,185,129,0.2), 0 2px 8px rgba(0,0,0,0.08);
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-num { font-size: 14px; font-weight: 500; color: #10b981; line-height: 1; }
+  .badge-sub { font-size: 7px; color: #94a3b8; margin-top: 1px; }
+
+  /* Footer */
+  .footer {
+    position: absolute;
+    bottom: 36px;
+    left: 100px;
+    font-size: 12px;
+    color: #cbd5e1;
+    font-family: 'DM Mono', monospace;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+
+  <div class="left">
+    <div class="logo-row">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-name">HealthBridge</div>
+    </div>
+
+    <h1>Sağlık sitesinde<br>ne kadar<br><em>güvende</em>sin?</h1>
+
+    <p class="subtitle">Ziyaret ettiğin sağlık sayfasının ne kadar güvenilir olduğunu otomatik olarak analiz eder ve ikon üzerinde gösterir.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Sağlık içeriği tespit edilir</strong> — haber, takviye, ilaç, klinik… otomatik</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>İçerik analiz edilir</strong> — bilimsel kaynak var mı, iddialar abartılı mı?</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>0–100 arası skor</strong> eklenti ikonunda belirir, tıklayınca detay açılır</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="badge-mock">
+      <div class="badge-num">78</div>
+      <div class="badge-sub">score</div>
+    </div>
+
+    <div class="popup-mock">
+      <div class="pm-header">
+        <div class="pm-logo">🏥</div>
+        <div class="pm-meta">
+          <div class="pm-title">HealthBridge</div>
+          <div class="pm-domain">saglik.gov.tr</div>
+        </div>
+        <div class="pm-score-wrap">
+          <div class="pm-score">78%</div>
+        </div>
+      </div>
+      <div class="pm-body">
+        <div class="pm-grid">
+          <div class="pm-tile g">
+            <div class="pm-tile-label">İçerik</div>
+            <div class="pm-tile-val">78%</div>
+            <div class="pm-tile-bar"><div class="pm-tile-fill"></div></div>
+          </div>
+          <div class="pm-tile y">
+            <div class="pm-tile-label">İddia</div>
+            <div class="pm-tile-val">55%</div>
+            <div class="pm-tile-bar"><div class="pm-tile-fill"></div></div>
+          </div>
+          <div class="pm-tile b">
+            <div class="pm-tile-label">Şeffaflık</div>
+            <div class="pm-tile-val">70%</div>
+            <div class="pm-tile-bar"><div class="pm-tile-fill"></div></div>
+          </div>
+          <div class="pm-tile s">
+            <div class="pm-tile-label">Gizlilik</div>
+            <div class="pm-tile-val">68%</div>
+            <div class="pm-tile-bar"><div class="pm-tile-fill"></div></div>
+          </div>
+        </div>
+        <div class="pm-reason">
+          <strong>İçerik Analizi</strong>
+          Bilimsel atıflar mevcut, yazar bilgisi belirtilmiş ancak reklam yoğunluğu yüksek.
+        </div>
+        <div class="pm-sources">
+          <div class="pm-src-title">Güvenilir Kaynaklar</div>
+          <div class="pm-src-links">
+            <span class="pm-src-link">saglik.gov.tr</span>
+            <span class="pm-src-link">mayoclinic.org</span>
+            <span class="pm-src-link">webmd.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">HealthBridge v2.0</div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealthBridge · Akıllı Sağlık & İlaç Asistanı</title>
+  <meta name="description" content="HealthBridge — Mobil uygulama, Chrome eklentisi ve giyilebilir cihaz entegrasyonuyla akıllı sağlık ekosistemi." />
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      background:linear-gradient(180deg,#F0F9FF 0%,#F2F4F7 60%);
+      color:#111827;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+    .container{max-width:1040px;margin:0 auto;padding:32px 22px 80px}
+
+    .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:60px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#3B82F6,#06B6D4);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;
+      box-shadow:0 8px 20px rgba(59,130,246,.3)}
+    .brand-name{font-size:17px;font-weight:800;letter-spacing:-.2px}
+    .nav-links{display:flex;gap:22px;font-size:14px}
+    .nav-links a{color:#374151;text-decoration:none;font-weight:500}
+    .nav-links a:hover{color:#3B82F6}
+
+    .hero{text-align:center;padding:40px 0 60px}
+    .hero-badge{display:inline-block;background:#EFF6FF;color:#1E40AF;
+      padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;
+      letter-spacing:.5px;margin-bottom:18px}
+    .hero h1{font-size:48px;line-height:1.1;letter-spacing:-1px;margin-bottom:18px}
+    .hero h1 .accent{background:linear-gradient(135deg,#3B82F6,#06B6D4);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:17px;color:#6B7280;max-width:640px;margin:0 auto;line-height:1.6}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:60px 0 40px}
+    .feat{background:#fff;border-radius:18px;padding:24px;border:1px solid #E5E7EB;
+      box-shadow:0 4px 16px rgba(148,163,184,.06)}
+    .feat-icon{width:42px;height:42px;border-radius:12px;background:#EFF6FF;
+      display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:22px}
+    .feat h3{font-size:15px;margin-bottom:6px;font-weight:700}
+    .feat p{font-size:13px;color:#6B7280;line-height:1.55}
+
+    .cta{background:#fff;border-radius:20px;padding:30px;border:1px solid #E5E7EB;
+      text-align:center;box-shadow:0 4px 16px rgba(148,163,184,.06);margin-bottom:40px}
+    .cta h2{font-size:22px;margin-bottom:10px}
+    .cta p{color:#6B7280;margin-bottom:20px;font-size:14px}
+    .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;
+      text-decoration:none;font-weight:700;font-size:14px}
+    .btn-primary{background:#3B82F6;color:#fff}
+    .btn-secondary{background:#F3F4F6;color:#111827;border:1px solid #E5E7EB}
+
+    .disclaimer{background:#FEF3C7;border:1px solid #FCD34D;border-radius:14px;
+      padding:16px 18px;color:#92400E;font-size:13px;line-height:1.55;
+      display:flex;gap:10px;align-items:flex-start;margin-bottom:30px}
+
+    footer{text-align:center;color:#6B7280;font-size:12px;margin-top:60px;line-height:1.6}
+    footer a{color:#3B82F6;text-decoration:none}
+
+    @media (max-width:720px){
+      .hero h1{font-size:34px}
+      .features{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">H</div>
+        <div>
+          <div class="brand-name">HealthBridge</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="/privacy.html">Gizlilik</a>
+        <a href="/terms.html">Koşullar</a>
+        <a href="mailto:healthbridge.bitirme@gmail.com">İletişim</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-badge">SAKARYA ÜNİVERSİTESİ · BİTİRME PROJESİ</div>
+      <h1>Akıllı sağlık deneyiminin <span class="accent">tek noktası.</span></h1>
+      <p>
+        İlaç takibinden tahlil yorumuna, tarayıcıdaki sağlık içeriği güvenilirlik
+        analizinden aile içi konum paylaşımına kadar her şey tek bir
+        ekosistemde. Yapay zeka destekli, KVKK uyumlu, gizlilik odaklı.
+      </p>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <div class="feat-icon">💊</div>
+        <h3>İlaç & Sağlık Takibi</h3>
+        <p>İlaç hatırlatıcıları, tahlil sonuçları, vital ölçümler ve acil durum profili — hepsi cihazında, hepsi gizli.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔍</div>
+        <h3>Tarayıcı Eklentisi</h3>
+        <p>Ziyaret ettiğin sağlık sitelerinin güvenilirliğini gerçek zamanlı analiz eder; reklam yoğunluğunu ve kaynak güvenliğini puanlar.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">👨‍👩‍👧</div>
+        <h3>Aile Takibi</h3>
+        <p>6 haneli PIN ile çocuğunun konumunu canlı izle, SOS bildirimleri al, "Şimdi Al" ile anlık konum talep et.</p>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h2>Yasal Bilgiler</h2>
+      <p>HealthBridge'in veri işleme politikası ve KVKK aydınlatma metnine erişim.</p>
+      <div class="cta-row">
+        <a href="/privacy.html" class="btn btn-primary">Gizlilik Politikası</a>
+        <a href="/terms.html" class="btn btn-secondary">Kullanım Koşulları</a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <span>⚕️</span>
+      <div>
+        <b>Tıbbi Uyarı:</b> HealthBridge ve içerdiği yapay zeka modülleri tıbbi
+        teşhis koymaz, ilaç dozajı belirlemez ve hekim tavsiyesi yerine geçmez.
+        Sağlık kararlarınızı her zaman uzman bir hekime danışarak verin. Acil
+        durumda <b>112</b>'yi arayın.
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        © 2026 HealthBridge · Melike Demirtaş & Yasin Can Kaya<br>
+        Sakarya Üniversitesi Bilgisayar Mühendisliği Bitirme Projesi
+      </p>
+      <p style="margin-top:8px">
+        <a href="/privacy.html">Gizlilik</a> ·
+        <a href="/terms.html">Koşullar</a> ·
+        <a href="mailto:healthbridge.bitirme@gmail.com">healthbridge.bitirme@gmail.com</a>
+      </p>
+    </footer>
+
+  </div>
+</body>
+</html>

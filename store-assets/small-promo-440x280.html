@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 440px;
+    height: 280px;
+    background: #f8fafc;
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+  }
+
+  /* Üst şerit */
+  .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4, #10b981);
+  }
+
+  /* Merkez skor */
+  .score-circle {
+    position: relative;
+    z-index: 1;
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #10b981;
+    box-shadow: 0 0 0 8px rgba(16,185,129,0.08), 0 12px 32px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+  .score-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 36px;
+    font-weight: 500;
+    color: #10b981;
+    line-height: 1;
+  }
+  .score-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .score-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #10b981;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* Alt metin */
+  .bottom {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .main-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .main-text em { font-style: normal; color: #10b981; }
+  .sub-text {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+
+  /* Logo */
+  .logo {
+    position: absolute;
+    top: 16px; left: 18px;
+    display: flex; align-items: center; gap: 7px;
+    z-index: 1;
+  }
+  .logo-icon {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .logo-name { font-size: 13px; font-weight: 700; color: #0f172a; }
+
+  /* Mini badge */
+  .mini-badge {
+    position: absolute;
+    top: 14px; right: 18px;
+    background: #ffffff;
+    border: 1.5px solid #10b981;
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #10b981;
+    box-shadow: 0 2px 8px rgba(16,185,129,0.15);
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="top-bar"></div>
+
+  <div class="logo">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-name">HealthBridge</div>
+  </div>
+
+  <div class="mini-badge">78 / 100</div>
+
+  <div class="score-circle">
+    <div class="score-num">78</div>
+    <div class="score-pct">/ 100</div>
+    <div class="score-label">Güvenilir</div>
+  </div>
+
+  <div class="bottom">
+    <div class="main-text">Sağlık siteni <em>puanla</em></div>
+    <div class="sub-text">Her sağlık sayfası için otomatik güvenilirlik skoru</div>
+  </div>
+</body>
+</html>

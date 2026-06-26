@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1400px;
+    height: 560px;
+    background: #f8fafc;
+    font-family: 'DM Sans', sans-serif;
+    color: #0f172a;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .top-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4, #10b981);
+  }
+
+  /* Logo */
+  .logo {
+    position: absolute; top: 24px; left: 56px;
+    display: flex; align-items: center; gap: 10px; z-index: 2;
+  }
+  .logo-icon {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .logo-name { font-size: 16px; font-weight: 700; color: #0f172a; }
+
+  /* Orta başlık */
+  .center-title {
+    position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+    text-align: center; z-index: 2;
+    white-space: nowrap;
+  }
+  .center-title h1 {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #94a3b8;
+  }
+
+  /* İki kart */
+  .cards {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Sol kart — güvenilir (yeşil) */
+  .card {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px 50px;
+    position: relative;
+  }
+
+  .card.good { background: #f8fafc; }
+  .card.bad  { background: #fff8f8; }
+
+  .divider {
+    width: 1px;
+    height: 340px;
+    background: linear-gradient(to bottom, transparent, #e2e8f0, transparent);
+    flex-shrink: 0;
+  }
+
+  /* Kart içi */
+  .card-inner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  /* Büyük skor */
+  .big-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .score-ring {
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 3px solid #10b981;
+    background: #fff;
+    box-shadow: 0 0 0 8px rgba(16,185,129,0.08), 0 16px 40px rgba(0,0,0,0.08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .score-ring.danger {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 8px rgba(239,68,68,0.07), 0 16px 40px rgba(0,0,0,0.08);
+  }
+  .score-ring-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 40px; font-weight: 500; color: #10b981; line-height: 1;
+  }
+  .score-ring.danger .score-ring-num { color: #ef4444; }
+  .score-ring-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .score-verdict {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #10b981;
+  }
+  .score-verdict.danger { color: #ef4444; }
+
+  /* Detay listesi */
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .detail-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .detail-label {
+    font-size: 11px; color: #64748b; width: 72px; flex-shrink: 0;
+  }
+  .bar-track {
+    width: 130px; height: 6px;
+    background: #e2e8f0; border-radius: 3px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 3px;
+  }
+  .bar-fill.green  { background: #10b981; }
+  .bar-fill.yellow { background: #f59e0b; }
+  .bar-fill.blue   { background: #3b82f6; }
+  .bar-fill.slate  { background: #94a3b8; }
+  .bar-fill.red    { background: #ef4444; }
+  .bar-fill.orange { background: #f97316; }
+  .detail-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; font-weight: 500; width: 28px;
+  }
+  .detail-val.g { color: #10b981; }
+  .detail-val.y { color: #f59e0b; }
+  .detail-val.b { color: #3b82f6; }
+  .detail-val.s { color: #94a3b8; }
+  .detail-val.r { color: #ef4444; }
+  .detail-val.o { color: #f97316; }
+
+  /* Reason */
+  .reason {
+    max-width: 200px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 10px; color: #64748b; line-height: 1.6;
+  }
+  .reason.warn {
+    background: rgba(239,68,68,0.03);
+    border-color: rgba(239,68,68,0.2);
+    color: #dc2626;
+  }
+  .reason strong {
+    display: block; font-size: 8px; text-transform: uppercase;
+    letter-spacing: .06em; color: #94a3b8; margin-bottom: 3px;
+  }
+  .reason.warn strong { color: #fca5a5; }
+
+  /* Domain pill */
+  .domain-pill {
+    position: absolute; bottom: 32px;
+    left: 50%; transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: #10b981;
+    background: rgba(16,185,129,0.07);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 20px; padding: 3px 12px;
+  }
+  .domain-pill.danger {
+    color: #ef4444;
+    background: rgba(239,68,68,0.05);
+    border-color: rgba(239,68,68,0.2);
+  }
+
+  /* Footer */
+  .footer {
+    position: absolute; bottom: 20px; left: 56px;
+    font-family: 'DM Mono', monospace; font-size: 10px; color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="top-bar"></div>
+
+  <div class="logo">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-name">HealthBridge</div>
+  </div>
+
+  <div class="center-title">
+    <h1>Aynı konuda iki farklı site — HealthBridge farkı görür</h1>
+  </div>
+
+  <div class="cards">
+
+    <!-- Güvenilir kart -->
+    <div class="card good">
+      <div class="card-inner">
+        <div class="big-score">
+          <div class="score-ring">
+            <div class="score-ring-num">82</div>
+            <div class="score-ring-sub">/ 100</div>
+          </div>
+          <div class="score-verdict">Güvenilir</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="detail-list">
+            <div class="detail-row">
+              <div class="detail-label">İçerik</div>
+              <div class="bar-track"><div class="bar-fill green" style="width:82%"></div></div>
+              <div class="detail-val g">82%</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">İddia</div>
+              <div class="bar-track"><div class="bar-fill yellow" style="width:74%"></div></div>
+              <div class="detail-val y">74%</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Şeffaflık</div>
+              <div class="bar-track"><div class="bar-fill blue" style="width:78%"></div></div>
+              <div class="detail-val b">78%</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Gizlilik</div>
+              <div class="bar-track"><div class="bar-fill slate" style="width:68%"></div></div>
+              <div class="detail-val s">68%</div>
+            </div>
+          </div>
+          <div class="reason">
+            <strong>Analiz</strong>
+            Bilimsel atıflar mevcut, uzman görüşlerine yer verilmiş, dil tarafsız.
+          </div>
+        </div>
+      </div>
+      <div class="domain-pill">mayoclinic.org</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Şüpheli kart -->
+    <div class="card bad">
+      <div class="card-inner">
+        <div class="big-score">
+          <div class="score-ring danger">
+            <div class="score-ring-num">21</div>
+            <div class="score-ring-sub">/ 100</div>
+          </div>
+          <div class="score-verdict danger">Güvenilmez</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="detail-list">
+            <div class="detail-row">
+              <div class="detail-label">İçerik</div>
+              <div class="bar-track"><div class="bar-fill red" style="width:21%"></div></div>
+              <div class="detail-val r">21%</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">İddia</div>
+              <div class="bar-track"><div class="bar-fill red" style="width:15%"></div></div>
+              <div class="detail-val r">15%</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Şeffaflık</div>
+              <div class="bar-track"><div class="bar-fill orange" style="width:30%"></div></div>
+              <div class="detail-val o">30%</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Gizlilik</div>
+              <div class="bar-track"><div class="bar-fill red" style="width:18%"></div></div>
+              <div class="detail-val r">18%</div>
+            </div>
+          </div>
+          <div class="reason warn">
+            <strong>Uyarı</strong>
+            "Kesin kür eder" iddiaları, kaynak yok, yüksek reklam ve yanıltıcı başlık.
+          </div>
+        </div>
+      </div>
+      <div class="domain-pill danger">mucizekur.com</div>
+    </div>
+
+  </div>
+
+  <div class="footer">HealthBridge v2.0</div>
+</body>
+</html>

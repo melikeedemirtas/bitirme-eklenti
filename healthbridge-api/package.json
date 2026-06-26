@@ -1,0 +1,15 @@
+{
+  "name": "healthbridge-api",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.88.0"
+  },
+  "keywords": ["healthbridge", "claude", "anthropic"],
+  "author": "Melike Demirtaş & Yasin Can Kaya",
+  "license": "MIT",
+  "description": "HealthBridge Vercel proxy — Claude API ile sağlık içeriği analizi ve AI sohbet"
+}

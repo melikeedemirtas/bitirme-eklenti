@@ -1,0 +1,18 @@
+{
+  "functions": {
+    "api/analyze.js": {
+      "maxDuration": 30
+    },
+    "api/chat.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/",             "destination": "/public/index.html"   },
+    { "source": "/privacy",      "destination": "/public/privacy.html" },
+    { "source": "/privacy.html", "destination": "/public/privacy.html" },
+    { "source": "/terms",        "destination": "/public/terms.html"   },
+    { "source": "/terms.html",   "destination": "/public/terms.html"   }
+  ],
+  "cleanUrls": true
+}
